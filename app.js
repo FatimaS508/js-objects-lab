@@ -185,8 +185,64 @@ console.log(game.party)
 game.party.push(pokemon[3], pokemon[6], pokemon[25])
 console.log(game.party)
 
+//ex6
+for(let i=0; i<gyms.length; i++){
+  if(game.gyms[i].difficulty<3){
+    game.gyms[i].completed=true
+  }
+}
+console.log(game)
+//ex7
+game.party.shift()
+game.party.push(pokemon[1])
+console.log(game)
 
+//ex8
+game.party.forEach(poke=>{console.log(poke.name)})
 
+//ex9
+for (const poke of pokemon)
+{
+    if (poke.starter){
+        console.log(poke.name);
+    }
+}
+
+//ex10
+game.catchPokemon = function(pokemonObj)
+{
+    game.party.push(pokemonObj);
+};
+
+game.catchPokemon(pokemon[24]); 
+
+console.log(game.party);
+
+//ex11
+game.catchPokemon = function(pokemonObj) {
+    game.party.push(pokemonObj);
+    
+    for (let item of game.items) {
+        if (item.name === "pokeball") {
+            item.quantity--; 
+        }
+    }
+};
+
+game.catchPokemon(pokemon[149]);
+
+console.log('Exercise 11 result (Items):', game.items);
+
+//ex12
+for (let gym of game.gyms) {
+    
+    if (gym.difficulty < 6) {
+        
+        gym.completed = true;
+    }
+}
+
+console.log('Exercise 12 result (Gyms):', game.gyms);
 
 
 
